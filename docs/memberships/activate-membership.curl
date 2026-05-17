@@ -1,0 +1,89 @@
+# =============================================================================
+# ENDPOINT: Activate Membership
+# =============================================================================
+# Module  : Memberships
+# Version : V1
+# Method  : POST
+# URL     : /api/v1/memberships/activate
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync POST /slapi/clients/activatemembership
+# =============================================================================
+#
+# Reactivates a previously cancelled or inactive membership for the
+# authenticated user. The clientNumber is resolved from sun_lync_user_id.
+# Obtain membership_id from GET /api/v1/memberships/client.
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Content-Type  : application/json
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X POST "http://localhost/unicon-forex/public/api/v1/memberships/activate" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "membership_id": "0000000005"
+  }'
+
+
+# =============================================================================
+# FIELD REFERENCE
+# =============================================================================
+#
+#  Field         | Required | Type   | Notes
+#  --------------|----------|--------|-------------------------------------------
+#  membership_id | YES      | string | From GET /api/v1/memberships/client
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Membership activated successfully",
+  "data": null
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 Validation error ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "membership_id": ["The membership ID is required."]
+  }
+}
+'
+
+# --- 422 SunLync not linked ---
+: '
+{
+  "success": false,
+  "message": "Your account is not linked to a SunLync profile. Please contact support."
+}
+'
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "Unable to activate membership at this time. Please try again later."
+}
+'

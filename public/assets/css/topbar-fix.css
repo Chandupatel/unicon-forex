@@ -1,0 +1,23 @@
+/* Fix topbar background to match original design */
+.navbar-custom {
+    background: #e8f0f7 !important;
+    /* Light blue-gray background like original */
+}
+
+/* Fix sidebar width to match original */
+:root {
+    --tz-leftbar-width: 183px !important;
+    /* Match original sidebar width */
+}
+
+.leftside-menu {
+    width: 183px !important;
+}
+
+.content-page {
+    margin-left: 183px !important;
+}
+
+.navbar-custom {
+    margin-left: 183px !important;
+}

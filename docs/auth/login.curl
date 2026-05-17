@@ -1,0 +1,91 @@
+# =============================================================================
+# ENDPOINT: Login
+# =============================================================================
+# Module  : Auth
+# Version : V1
+# Method  : POST
+# URL     : /api/v1/auth/login
+# Auth    : None (public endpoint)
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Content-Type : application/json
+#   Accept       : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X POST "http://localhost/unicon-forex/public/api/v1/auth/login" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "email": "john.doe@example.com",
+    "password": "Secret@1234"
+  }'
+
+
+# =============================================================================
+# FIELD REFERENCE
+# =============================================================================
+#
+#  Field    | Required | Type   | Notes
+#  ---------|----------|--------|------------------
+#  email    | YES      | string | registered email
+#  password | YES      | string |
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "user": {
+      "id": 2,
+      "sun_lync_user_id": "0000000042",
+      "first_name": "John",
+      "last_name": "Doe",
+      "email": "john.doe@example.com",
+      "phone_number": "7165550001",
+      "gender": "Male",
+      "date_of_birth": "1990-05-15",
+      "face_id_enabled": false
+    },
+    "token": "2|xyz789...",
+    "token_type": "Bearer"
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 Validation Error ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "email": ["The email field is required."],
+    "password": ["The password field is required."]
+  }
+}
+'
+
+# --- 401 Invalid credentials ---
+: '
+{
+  "success": false,
+  "message": "Invalid email or password"
+}
+'

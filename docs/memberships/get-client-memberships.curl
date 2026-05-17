@@ -1,0 +1,90 @@
+# =============================================================================
+# ENDPOINT: Get Client Memberships
+# =============================================================================
+# Module  : Memberships
+# Version : V1
+# Method  : GET
+# URL     : /api/v1/memberships/client
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/clients/clientmemberships?clientnumber={id}
+# =============================================================================
+#
+# Returns all membership records (active, cancelled, frozen) for the
+# authenticated user. Uses sun_lync_user_id from the user's profile.
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/memberships/client" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Memberships fetched successfully",
+  "data": {
+    "memberships": [
+      {
+        "membership_id":     "0000000005",
+        "membership_number": "0000000002",
+        "membership_name":   "Gold Monthly EFT",
+        "status":            "Active",
+        "start_date":        "2024-01-15",
+        "end_date":          null,
+        "next_dues_date":    "2025-06-01",
+        "dues_amount":       49.99,
+        "next_dues_amount":  49.99,
+        "draw_day":          "01",
+        "store_code":        "0000000001",
+        "employee_number":   "0000000001",
+        "is_eft":            true,
+        "is_active":         true
+      }
+    ],
+    "total": 1
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 SunLync account not linked ---
+: '
+{
+  "success": false,
+  "message": "Your account is not linked to a SunLync profile. Please contact support."
+}
+'
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "Unable to retrieve membership records at this time. Please try again later."
+}
+'
+
+# --- 401 Unauthenticated ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'

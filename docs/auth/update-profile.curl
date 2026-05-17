@@ -1,0 +1,145 @@
+# =============================================================================
+# ENDPOINT: Update Profile
+# =============================================================================
+# Module  : Auth
+# Version : V1
+# Method  : POST
+# URL     : /api/v1/auth/update-profile
+# Auth    : Bearer token (required)
+# Content : multipart/form-data  — JSON is NOT accepted for this endpoint
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Accept        : application/json
+#   Authorization : Bearer {token}
+#   Content-Type  : multipart/form-data  (set automatically by curl -F)
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND (update name + city + profile image)
+# -----------------------------------------------------------------------------
+
+curl -X POST "http://localhost/unicon-forex/public/api/v1/auth/update-profile" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer 2|xyz789..." \
+  -F "first_name=Alice" \
+  -F "last_name=Johnson" \
+  -F "phone_number=7165550099" \
+  -F "gender=Female" \
+  -F "date_of_birth=1988-07-20" \
+  -F "city=New York" \
+  -F "state=NY" \
+  -F "country=United States" \
+  -F "country_code=US" \
+  -F "zip_code=10001" \
+  -F "address_line1=100 Broadway" \
+  -F "latitude=40.712776" \
+  -F "longitude=-74.005974" \
+  -F "face_id_enabled=true" \
+  -F "profile_image=@/path/to/photo.jpg;type=image/jpeg"
+
+
+# =============================================================================
+# FIELD REFERENCE
+# =============================================================================
+#
+#  Field                       | Type    | Notes
+#  ----------------------------|---------|------------------------------------
+#  first_name                  | string  | max 100
+#  last_name                   | string  | max 100
+#  phone_number                | string  | max 30
+#  gender                      | string  | Male | Female | Other
+#  date_of_birth               | date    | YYYY-MM-DD, must be in the past
+#  profile_image               | file    | jpg/jpeg/png/gif/webp, max 5 MB
+#  location_permission_granted | boolean |
+#  latitude                    | number  | -90 to 90
+#  longitude                   | number  | -180 to 180
+#  face_id_enabled             | boolean |
+#  address_line1               | string  | max 255
+#  address_line2               | string  | max 255
+#  landmark                    | string  | max 255
+#  zip_code                    | string  | max 20
+#  city                        | string  | max 100
+#  state                       | string  | max 100
+#  country                     | string  | max 100
+#  country_code                | string  | max 10, e.g. "US"
+#  place_id                    | string  | Google Places ID
+#  formatted_address           | string  | max 500
+#
+#  NOT updatable here: email, password, agreed_terms, sun_lync_user_id
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Profile updated successfully",
+  "data": {
+    "id": 2,
+    "sun_lync_user_id": "0202003214",
+    "first_name": "Alice",
+    "last_name": "Johnson",
+    "email": "alice@example.com",
+    "phone_number": "7165550099",
+    "gender": "Female",
+    "date_of_birth": "1988-07-20",
+    "profile_image": "http://localhost/unicon-forex/public/uploads/profiles/550e8400-e29b-41d4.jpg",
+    "agreed_terms": true,
+    "agreed_new_client_release": null,
+    "agreed_promo_communications": true,
+    "location_permission_granted": null,
+    "latitude": "40.7127760",
+    "longitude": "-74.0059740",
+    "face_id_enabled": true,
+    "address_line1": "100 Broadway",
+    "address_line2": null,
+    "landmark": null,
+    "zip_code": "10001",
+    "city": "New York",
+    "state": "NY",
+    "country": "United States",
+    "country_code": "US",
+    "place_id": null,
+    "formatted_address": null,
+    "created_at": "2026-05-17T09:00:00.000000Z",
+    "updated_at": "2026-05-17T12:00:00.000000Z"
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 Validation Error (invalid image type) ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "profile_image": ["The profile image must be a file of type: jpg, jpeg, png, gif, webp."]
+  }
+}
+'
+
+# --- 422 File too large ---
+: '
+{
+  "success": false,
+  "message": "File size 6200 KB exceeds the maximum allowed 5120 KB."
+}
+'
+
+# --- 401 Missing or invalid token ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'

@@ -1,0 +1,79 @@
+# =============================================================================
+# ENDPOINT: Get EFT Membership Plans
+# =============================================================================
+# Module  : Memberships
+# Version : V1
+# Method  : GET
+# URL     : /api/v1/memberships/plans/eft
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/memberships/eft
+# =============================================================================
+#
+# Returns all EFT (Electronic Funds Transfer / Auto-Debit) membership plan
+# definitions available in the system. Use membership_number from this
+# response when calling /api/v1/memberships/insert.
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/memberships/plans/eft" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "EFT membership plans fetched successfully",
+  "data": {
+    "type": "eft",
+    "plans": [
+      {
+        "membership_number": "0000000002",
+        "name":              "Gold Monthly EFT",
+        "dues_amount":       49.99,
+        "description":       null,
+        "type":              "EFT",
+        "store_code":        "0000000001",
+        "is_active":         true
+      },
+      {
+        "membership_number": "0000000004",
+        "name":              "Platinum Monthly EFT",
+        "dues_amount":       69.99,
+        "description":       null,
+        "type":              "EFT",
+        "store_code":        "0000000001",
+        "is_active":         true
+      }
+    ],
+    "total": 2
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "Unable to retrieve EFT membership plans at this time. Please try again later."
+}
+'

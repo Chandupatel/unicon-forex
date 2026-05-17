@@ -1,0 +1,95 @@
+/**
+ * Force Sidebar CSS - Ensures sidebar toggle works
+ */
+
+/* Ensure CSS variables are defined */
+:root {
+    --tz-leftbar-width: 275px;
+    --tz-leftbar-width-sm: 80px;
+    --tz-leftbar-width-md: 160px;
+}
+
+/* Default state - full sidebar */
+.content-page {
+    margin-left: var(--tz-leftbar-width) !important;
+    transition: margin-left 0.3s ease !important;
+}
+
+.leftside-menu {
+    width: var(--tz-leftbar-width) !important;
+    min-width: var(--tz-leftbar-width) !important;
+    transition: width 0.3s ease !important;
+}
+
+/* Condensed state - narrow sidebar */
+html[data-sidenav-size="condensed"] .content-page {
+    margin-left: var(--tz-leftbar-width-sm) !important;
+}
+
+html[data-sidenav-size="condensed"] .leftside-menu {
+    width: var(--tz-leftbar-width-sm) !important;
+    min-width: var(--tz-leftbar-width-sm) !important;
+}
+
+/* Hide text in condensed mode */
+html[data-sidenav-size="condensed"] .leftside-menu .side-nav-item .side-nav-link span {
+    display: none !important;
+}
+
+html[data-sidenav-size="condensed"] .leftside-menu .logo .logo-lg {
+    display: none !important;
+}
+
+html[data-sidenav-size="condensed"] .leftside-menu .logo .logo-sm {
+    display: block !important;
+}
+
+/* Ensure navbar also adjusts */
+html[data-sidenav-size="condensed"] .navbar-custom {
+    margin-left: var(--tz-leftbar-width-sm) !important;
+}
+
+html[data-sidenav-size="default"] .navbar-custom {
+    margin-left: var(--tz-leftbar-width) !important;
+}
+
+/* Debug styles */
+.button-toggle-menu {
+    position: relative !important;
+    z-index: 1000 !important;
+    cursor: pointer !important;
+}
+
+.button-toggle-menu:hover {
+    background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Ensure proper positioning */
+.leftside-menu {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 100vh !important;
+    z-index: 1000 !important;
+}
+
+.wrapper {
+    position: relative !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .content-page {
+        margin-left: 0 !important;
+    }
+
+    .leftside-menu {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease !important;
+    }
+
+    .sidebar-enable .leftside-menu,
+    html.sidebar-enable .leftside-menu {
+        transform: translateX(0) !important;
+    }
+}

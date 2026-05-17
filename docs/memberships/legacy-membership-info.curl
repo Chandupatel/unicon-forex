@@ -1,0 +1,68 @@
+# =============================================================================
+# ENDPOINT: Legacy — CIP Client Membership Info
+# =============================================================================
+# Module  : Memberships
+# Version : V1
+# Method  : GET
+# URL     : /api/v1/memberships/legacy/{clientnumber}
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/legacy/CIPClientMembershipInfo/{clientnumber}
+# =============================================================================
+#
+# ⚠️  DEPRECATED — use GET /api/v1/memberships/client for new code.
+#
+# Returns membership information in the legacy CIP response format.
+# The response is passed through as-is from SunLync without normalization.
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/memberships/legacy/0000000004" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# PATH PARAMETER
+# =============================================================================
+#
+#  Parameter    | Required | Type   | Notes
+#  -------------|----------|--------|-------------------------------------------
+#  clientnumber | YES      | string | 10-digit zero-padded SunLync client ID
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Legacy membership info fetched successfully",
+  "data": {
+    "CIPResult": "...(raw SunLync CIP response)..."
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "Unable to retrieve legacy membership info at this time. Please try again later."
+}
+'

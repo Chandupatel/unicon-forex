@@ -1,0 +1,2534 @@
+{
+  "info": {
+    "_postman_id": "abbea912-a7d7-4bcf-b625-a13e646d8263",
+    "name": "SunLync API V2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47881111"
+  },
+  "item": [
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "Get Client Details",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/clientdetails?clientnumber=0000000005",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "clientdetails"
+              ],
+              "query": [
+                {
+                  "key": "clientnumber",
+                  "value": "0000000005"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Affiliated Package Clients",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/affiliatedpackageclients?membershipid=0000000005",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "affiliatedpackageclients"
+              ],
+              "query": [
+                {
+                  "key": "membershipid",
+                  "value": "0000000005"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Client Tran History",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/transactionhistory?clientnumber=0000000002&startdate=2020-01-01&enddate=2025-09-01&includedetail=1&trantypes=T,R,P,M",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "transactionhistory"
+              ],
+              "query": [
+                {
+                  "key": "clientnumber",
+                  "value": "0000000002"
+                },
+                {
+                  "key": "startdate",
+                  "value": "2020-01-01"
+                },
+                {
+                  "key": "enddate",
+                  "value": "2025-09-01"
+                },
+                {
+                  "key": "includedetail",
+                  "value": "1"
+                },
+                {
+                  "key": "trantypes",
+                  "value": "T,R,P,M"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Insert Client",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\": \"Test\",          \r\n    \"lastName\": \"Customer35\",         \r\n    \"middleInit\": \"\",\r\n    \"address1\": \"100 Test St\",\r\n    \"address2\": \"\",\r\n    \"city\": \"Buffalo\",\r\n    \"state\": \"NY\",\r\n    \"zip\": \"14220\",\r\n    \"homePhone\": \"\",\r\n    \"workPhone\": \"\",\r\n    \"cellPhone\": \"7165555555\",\r\n    \"email\": \"janedoe@test.com\",     \r\n    \"dob\": \"1973-02-28T00:00:00.000Z\",          \r\n    \"storecode\": \"0000000001\",    \r\n    \"empNo\": \"0000000001\",\r\n    \"gender\": \"Female\",\r\n    \"doNotSolicit\": 0,\r\n    \"emailCommPref\": 0,\r\n    \"cellVoiceCommPref\": 0,\r\n    \"cellTextCommPref\": 1,\r\n    \"homePhoneCommPref\": 0,\r\n    \"mailCommPref\": 0,\r\n    \"workPhoneCommPref\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/insert",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "insert"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Client",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000002\",\r\n    \"firstName\": \"Ryan\",          \r\n    \"lastName\": \"Winter\",         \r\n    \"middleInit\": \"\",\r\n    \"address1\": \"100 Test St\",\r\n    \"address2\": \"\",\r\n    \"city\": \"Buffalo\",\r\n    \"state\": \"NY\",\r\n    \"zip\": \"14220\",\r\n    \"homePhone\": \"7161234567\",\r\n    \"workPhone\": \"\",\r\n    \"cellPhone\": \"7165555555\",\r\n    \"email\": \"rwinter@testing.com\",     \r\n    \"dob\": \"1973-02-28\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/updatedemographics",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "updatedemographics"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Insert Client Membership",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000055\",\r\n    \"membershipNumber\": \"0000000002\",\r\n    \"storecode\": \"0000000001\",\r\n    \"employeeNumber\": \"0000000001\",\r\n    \"drawDay\": \"01\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/insertmembership",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "insertmembership"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Insert Client Gift Certificate",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000055\",\r\n    \"amount\": 19.99,\r\n    \"giftCertNo\": \"45345345\",\r\n    \"receiptNo\": \"0000000765\",\r\n    \"employeeNumber\": \"0000000001\",\r\n    \"storecode\": \"0000000001\",\r\n    \"note\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/insertgiftcert",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "insertgiftcert"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Billing Info (card)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000004\",\r\n    \"membershipId\": \"0000000019\",\r\n    \"type\": \"CARD\",\r\n    \"deductType\": \"VISA\",\r\n    \"lastFour\": \"1728\",\r\n    \"expMonth\": \"02\",\r\n    \"expYear\": \"28\",\r\n    \"tokenId\": \"4569871232\",\r\n    \"vaultToken\": \"ABC123987DBD2145\",\r\n    \"accountNo\": \"************1728\",\r\n    \"routingNo\": null,\r\n    \"nameOnAccount\": \"Ryan Winter\",\r\n    \"billingAddress\": \"10 Main St\",\r\n    \"billingCity\": \"Buffalo\",\r\n    \"billingState\": \"NY\",\r\n    \"billingZip\": \"14220\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/updatebillinginfo",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "updatebillinginfo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Billing Info (checking)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000004\",\r\n    \"membershipId\": \"0000000019\",\r\n    \"type\": \"CHECKING\",\r\n    \"deductType\": \"Personal Checking\",\r\n    \"lastFour\": \"\",\r\n    \"expMonth\": \"\",\r\n    \"expYear\": \"2028\",\r\n    \"tokenId\": \"\",\r\n    \"vaultToken\": \"\",\r\n    \"accountNo\": \"1234567895454\",\r\n    \"routingNo\": \"123456789\",\r\n    \"nameOnAccount\": \"Ryan Winter\",\r\n    \"billingAddress\": \"10 Main St\",\r\n    \"billingCity\": \"Buffalo\",\r\n    \"billingState\": \"NY\",\r\n    \"billingZip\": \"14220\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/updatebillinginfo",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "updatebillinginfo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Insert Client Comment",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000004\",\r\n    \"employeeNumber\": \"0000000001\",\r\n    \"comment\": \"This is a test comment\",\r\n    \"showatPos\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/insertcomment",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "insertcomment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Share Affiliated Package",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"membershipId\": \"0000000005\",\r\n    \"sharedClientNumber\": \"0000000006\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/shareaffiliatedpackage",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "shareaffiliatedpackage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unshare Affiliated Package",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"membershipId\": \"0000000005\",\r\n    \"sharedClientNumber\": \"0000000006\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/unshareaffiliatedpackage",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "unshareaffiliatedpackage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Membership",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"membershipId\": \"0000000005\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/cancelmembership",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "cancelmembership"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Activate Membership",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000002\",\r\n    \"membershipId\": \"0000000005\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/activatemembership",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "activatemembership"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upgrade Membership",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"membershipId\": \"0000000024\",\r\n    \"upgradeMembershipNumber\": \"0000000004\",\r\n    \"nextDuesAmount\": 69.99\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/upgrademembership",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "upgrademembership"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Downgrade Membership",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"membershipId\": \"0000000024\",\r\n    \"downgradeMembershipNumber\": \"0000000004\",\r\n    \"nextDuesAmount\": 69.99\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/downgrademembership",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "downgrademembership"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unfreeze Membership",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000002\",\r\n    \"membershipId\": \"0000000005\",\r\n    \"incAffiliatedPackage\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/unfreezemembership",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "unfreezemembership"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Client Comm Prefs",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000002\",\r\n    \"doNotSolicit\": 0,\r\n    \"email\": 1,\r\n    \"cellText\": 1,\r\n    \"cellVoice\": 1,\r\n    \"homeVoice\": 1,\r\n    \"workVoice\": 1,\r\n    \"mail\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/updateclientcommpref",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "updateclientcommpref"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Post Account Ledger Payment",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000002\",\r\n    \"membershipId\": \"\",\r\n    \"amount\": 5.00,\r\n    \"description\": \"Payment posted from API\",\r\n    \"employeeNumber\": \"0000000001\",\r\n    \"storecode\": \"0000000001\",\r\n    \"isEft\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/postaccountledgerpayment",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "postaccountledgerpayment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Insert Points",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000002\",\r\n    \"expDate\": \"\",\r\n    \"employeeNumber\": \"0000000001\",\r\n    \"storecode\": \"0000000001\",\r\n    \"quantity\": 10,\r\n    \"description\": \"Inserted from  API\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/insertpoints",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "insertpoints"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Insert Payment",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000002\",\r\n    \"paymentNumber\": \"0000000006\",\r\n    \"promoNumber\": null,\r\n    \"storecode\": \"0000000001\",\r\n    \"receiptNumber\": \"0000000006\",\r\n    \"employeeNumber\": \"0000000001\",\r\n    \"amount\": \"9.99\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/insertpayment",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "insertpayment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Insert Transaction",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000002\",\r\n    \"storecode\": \"0000000001\",\r\n    \"employeeNumber\": \"0000000001\",\r\n    \"lineItems\": [\r\n        {\r\n           \"tranType\": \"R\",\r\n           \"description\": \"Lotion\",\r\n           \"pricePerUnit\":  19.99, \r\n           \"units\": 2,\r\n           \"tax1\": 2.00,\r\n           \"tax2\": 0.00,\r\n           \"tax3\": 0.00,\r\n           \"amount\":  39.98,\r\n           \"membershipId\": null,\r\n           \"packageId\": null,\r\n           \"productNumber\": \"0000000001\"\r\n        },\r\n        {\r\n           \"tranType\": \"G\",\r\n           \"description\": \"Gift Certificate Purchase\",\r\n           \"pricePerUnit\":  50.0, \r\n           \"units\": 1,\r\n           \"tax1\": 0.00,\r\n           \"tax2\": 0.00,\r\n           \"tax3\": 0.00,\r\n           \"amount\":  50.00,\r\n           \"membershipId\": null,\r\n           \"packageId\": null,\r\n           \"productNumber\": \"0000000001\",\r\n           \"giftCertNo\": \"1234567890\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/inserttransaction",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "inserttransaction"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Insert Profile Answers",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"clientNumber\": \"0000000004\",\r\n    \"answers\": [\r\n        {\r\n            \"id\": 1,\r\n            \"answer\": \"No\",\r\n            \"choice_order_1\": 0,\r\n            \"choice_order_2\": 0,\r\n            \"choice_order_3\": 0,\r\n            \"choice_order_4\": 0,\r\n            \"choice_order_5\": 0\r\n        },\r\n                {\r\n            \"id\": 2,\r\n            \"answer\": \"Yes\",\r\n            \"choice_order_1\": 0,\r\n            \"choice_order_2\": 0,\r\n            \"choice_order_3\": 0,\r\n            \"choice_order_4\": 0,\r\n            \"choice_order_5\": 0\r\n        },\r\n        {\r\n            \"id\": 3,\r\n            \"answer\": \"No\",\r\n            \"choice_order_1\": 0,\r\n            \"choice_order_2\": 0,\r\n            \"choice_order_3\": 0,\r\n            \"choice_order_4\": 0,\r\n            \"choice_order_5\": 0\r\n        },\r\n                {\r\n            \"id\": 4,\r\n            \"answer\": \"No\",\r\n            \"choice_order_1\": 0,\r\n            \"choice_order_2\": 0,\r\n            \"choice_order_3\": 0,\r\n            \"choice_order_4\": 0,\r\n            \"choice_order_5\": 0\r\n        },\r\n        {\r\n            \"id\": 5,\r\n            \"answer\": \"No\",\r\n            \"choice_order_1\": 0,\r\n            \"choice_order_2\": 0,\r\n            \"choice_order_3\": 0,\r\n            \"choice_order_4\": 0,\r\n            \"choice_order_5\": 0\r\n        },\r\n        {\r\n            \"id\": 6,\r\n            \"answer\": \"No\",\r\n            \"choice_order_1\": 0,\r\n            \"choice_order_2\": 0,\r\n            \"choice_order_3\": 0,\r\n            \"choice_order_4\": 0,\r\n            \"choice_order_5\": 0\r\n        },\r\n        {\r\n            \"id\": 7,\r\n            \"answer\": \"No\",\r\n            \"choice_order_1\": 0,\r\n            \"choice_order_2\": 0,\r\n            \"choice_order_3\": 0,\r\n            \"choice_order_4\": 0,\r\n            \"choice_order_5\": 0\r\n        },\r\n        {\r\n            \"id\": 8,\r\n            \"answer\": \"No\",\r\n            \"choice_order_1\": 0,\r\n            \"choice_order_2\": 0,\r\n            \"choice_order_3\": 0,\r\n            \"choice_order_4\": 0,\r\n            \"choice_order_5\": 0\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/insertprofileanswers",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "insertprofileanswers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Client Comm. Prefs",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/commprefs?clientnumber=0000000004",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "commprefs"
+              ],
+              "query": [
+                {
+                  "key": "clientnumber",
+                  "value": "0000000004"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Client Memberships",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/clientmemberships?clientnumber=0000000046",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "clientmemberships"
+              ],
+              "query": [
+                {
+                  "key": "clientnumber",
+                  "value": "0000000046"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Client Packages",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/clientpackages?clientnumber=0000000046",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "clientpackages"
+              ],
+              "query": [
+                {
+                  "key": "clientnumber",
+                  "value": "0000000046"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Clients",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/search?lastname=doe&clientnumber&address&dob&phone&email=",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "lastname",
+                  "value": "doe"
+                },
+                {
+                  "key": "clientnumber",
+                  "value": null
+                },
+                {
+                  "key": "address",
+                  "value": null
+                },
+                {
+                  "key": "dob",
+                  "value": null
+                },
+                {
+                  "key": "phone",
+                  "value": null
+                },
+                {
+                  "key": "email",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Client Account Ledger Balances",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/ledgerbalance?clientnumber=0000000004",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "ledgerbalance"
+              ],
+              "query": [
+                {
+                  "key": "clientnumber",
+                  "value": "0000000004"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Client Points Balance",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/pointsbalance?clientnumber=0000000004",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "pointsbalance"
+              ],
+              "query": [
+                {
+                  "key": "clientnumber",
+                  "value": "0000000004"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Client Billing Info",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/clients/billinginfo?clientnumber=0000000004",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "clients",
+                "billinginfo"
+              ],
+              "query": [
+                {
+                  "key": "clientnumber",
+                  "value": "0000000004"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Config",
+      "item": [
+        {
+          "name": "Get Packages",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/packages/packagelist",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "packages",
+                "packagelist"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Store List",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/stores/storelist",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "stores",
+                "storelist"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Skin Types",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/setup/skintypes",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "setup",
+                "skintypes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Profile Questions",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/setup/profilequestions",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "setup",
+                "profilequestions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Payment Types",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/setup/paymenttypes/?storecode=0000000001",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "setup",
+                "paymenttypes",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "storecode",
+                  "value": "0000000001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Employees",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/setup/employees/?storecode=0000000001",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "setup",
+                "employees",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "storecode",
+                  "value": "0000000001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Products",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/setup/getproducts/?storecode=0000000001",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "setup",
+                "getproducts",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "storecode",
+                  "value": "0000000001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get SlimCD Credentials",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/setup/getslimcdcredentials/?storecode=0000000001&type=POS",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "setup",
+                "getslimcdcredentials",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "storecode",
+                  "value": "0000000001"
+                },
+                {
+                  "key": "type",
+                  "value": "POS"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get EFT Deduct Types",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/memberships/eftdeducttypes",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "memberships",
+                "eftdeducttypes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get EFT Draw Days",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/memberships/eftdrawdays",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "memberships",
+                "eftdrawdays"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Memberships (EFT)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/memberships/eft",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "memberships",
+                "eft"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Memberships (NON-EFT)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/memberships/noneft",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "memberships",
+                "noneft"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\": \"Jon\",          \r\n    \"lastName\": \"Doe\",         \r\n    \"middleInit\": \"\",\r\n    \"address1\": \"101 Test St\",\r\n    \"address2\": \"\",\r\n    \"city\": \"Buffalo\",\r\n    \"state\": \"NY\",\r\n    \"zip\": \"14220\",\r\n    \"homePhone\": \"\",\r\n    \"workPhone\": \"\",\r\n    \"cellPhone\": \"\",\r\n    \"email\": \"test244@test.com\",     \r\n    \"dob\": \"1978-02-09\",          \r\n    \"storecode\": \"0000000001\",    \r\n    \"empNo\": \"0000000001\",\r\n    \"gender\": \"Male\",\r\n    \"doNotSolicit\": 1,\r\n    \"emailCommPref\": 0,\r\n    \"cellVoiceCommPref\": 0,\r\n    \"cellTextCommPref\": 0,\r\n    \"homePhoneCommPref\": 0,\r\n    \"mailCommPref\": 0,\r\n    \"workPhoneCommPref\": 0,\r\n    \"password\": \"password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/users/register",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"test@test.com\",\r\n  \"password\": \"password123\"  \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/users/resetpassword",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "users",
+                "resetpassword"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"test@test.com\",\r\n  \"password\": \"password123\"  \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/users/login",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Legacy",
+      "item": [
+        {
+          "name": "CIPPointsLedgerBalance",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/legacy/CIPPointsLedgerBalance/0000000004",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "legacy",
+                "CIPPointsLedgerBalance",
+                "0000000004"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CIPClientPackageInfo",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/legacy/CIPClientPackageInfo/0000000004",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "legacy",
+                "CIPClientPackageInfo",
+                "0000000004"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CIPClientMembershipInfo",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/legacy/CIPClientMembershipInfo/0000000004",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "legacy",
+                "CIPClientMembershipInfo",
+                "0000000004"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CIPCommPref",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/legacy/CIPCommPref/0000000004",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "legacy",
+                "CIPCommPref",
+                "0000000004"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CIPSlimCDCredentials",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/legacy/CIPSlimCDCredentials/1/3",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "legacy",
+                "CIPSlimCDCredentials",
+                "1",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CIPClientSearch_Web",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/legacy/CIPClientSearch_Web/John/Winter/0000000004//2000-01-01//",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "legacy",
+                "CIPClientSearch_Web",
+                "John",
+                "Winter",
+                "0000000004",
+                "",
+                "2000-01-01",
+                "",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CIPClientDemographics",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/legacy/CIPClientDemographics/0000000004",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "legacy",
+                "CIPClientDemographics",
+                "0000000004"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GenericStoreList",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/legacy/GenericStoreList",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "legacy",
+                "GenericStoreList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GenericGetSkinTypeList",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{http}}://{{host}}:{{port}}/slapi/legacy/GenericGetSkinTypeList",
+              "protocol": "{{http}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "slapi",
+                "legacy",
+                "GenericGetSkinTypeList"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "host",
+      "value": ""
+    },
+    {
+      "key": "port",
+      "value": ""
+    },
+    {
+      "key": "http",
+      "value": ""
+    },
+    {
+      "key": "username",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    }
+  ]
+}

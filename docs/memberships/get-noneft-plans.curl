@@ -1,0 +1,70 @@
+# =============================================================================
+# ENDPOINT: Get Non-EFT Membership Plans
+# =============================================================================
+# Module  : Memberships
+# Version : V1
+# Method  : GET
+# URL     : /api/v1/memberships/plans/noneft
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/memberships/noneft
+# =============================================================================
+#
+# Returns all Non-EFT membership plan definitions where payment is collected
+# manually (not auto-debited). Use membership_number from this response when
+# calling /api/v1/memberships/insert for non-EFT plans.
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/memberships/plans/noneft" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Non-EFT membership plans fetched successfully",
+  "data": {
+    "type": "noneft",
+    "plans": [
+      {
+        "membership_number": "0000000010",
+        "name":              "Silver Annual Non-EFT",
+        "dues_amount":       299.99,
+        "description":       null,
+        "type":              "Non-EFT",
+        "store_code":        "0000000001",
+        "is_active":         true
+      }
+    ],
+    "total": 1
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "Unable to retrieve Non-EFT membership plans at this time. Please try again later."
+}
+'

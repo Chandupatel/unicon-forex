@@ -1,0 +1,111 @@
+# =============================================================================
+# ENDPOINT: Insert Client Membership
+# =============================================================================
+# Module  : Memberships
+# Version : V1
+# Method  : POST
+# URL     : /api/v1/memberships/insert
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync POST /slapi/clients/insertmembership
+# =============================================================================
+#
+# Assigns a new membership plan to the authenticated user.
+# The clientNumber is automatically resolved from the user's sun_lync_user_id.
+# storecode and employee_number fall back to the configured SunLync defaults
+# when omitted. draw_day defaults to "01" when omitted.
+#
+# Recommended pre-flight flow:
+#   1. GET /api/v1/memberships/plans/eft  (or /plans/noneft) → membership_number
+#   2. GET /api/v1/memberships/eft-draw-days                 → draw_day
+#   3. POST /api/v1/memberships/insert
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Content-Type  : application/json
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X POST "http://localhost/unicon-forex/public/api/v1/memberships/insert" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "membership_number": "0000000002",
+    "draw_day":          "01"
+  }'
+
+# With optional overrides:
+curl -X POST "http://localhost/unicon-forex/public/api/v1/memberships/insert" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "membership_number": "0000000002",
+    "storecode":         "0000000001",
+    "employee_number":   "0000000001",
+    "draw_day":          "15"
+  }'
+
+
+# =============================================================================
+# FIELD REFERENCE
+# =============================================================================
+#
+#  Field             | Required | Type   | Notes
+#  ------------------|----------|--------|--------------------------------------------
+#  membership_number | YES      | string | From GET /plans/eft or /plans/noneft
+#  storecode         | NO       | string | Defaults to SUNLYNC_DEFAULT_STORECODE
+#  employee_number   | NO       | string | Defaults to SUNLYNC_DEFAULT_EMPNO
+#  draw_day          | NO       | string | Two-digit (e.g. "01"). Defaults to "01"
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 201)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Membership assigned successfully",
+  "data": null
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 Validation error ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "membership_number": ["The membership plan number is required."]
+  }
+}
+'
+
+# --- 422 SunLync not linked ---
+: '
+{
+  "success": false,
+  "message": "Your account is not linked to a SunLync profile. Please contact support."
+}
+'
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "Unable to assign membership at this time. Please try again later."
+}
+'

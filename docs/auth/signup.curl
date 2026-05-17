@@ -1,0 +1,164 @@
+# =============================================================================
+# ENDPOINT: Signup (Register)
+# =============================================================================
+# Module  : Auth
+# Version : V1
+# Method  : POST
+# URL     : /api/v1/auth/register
+# Auth    : None (public endpoint)
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Content-Type : application/json
+#   Accept       : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND (Minimum required fields)
+# -----------------------------------------------------------------------------
+
+curl -X POST "http://localhost/unicon-forex/public/api/v1/auth/register" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "first_name": "John",
+    "last_name": "Doe",
+    "email": "john.doe@example.com",
+    "phone_number": "7165550001",
+    "agreed_terms": true,
+    "password": "Secret@1234"
+  }'
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND (Full payload — all optional fields included)
+# -----------------------------------------------------------------------------
+
+curl -X POST "http://localhost/unicon-forex/public/api/v1/auth/register" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "first_name": "John",
+    "last_name": "Doe",
+    "email": "john.doe@example.com",
+    "phone_number": "7165550001",
+    "agreed_terms": true,
+    "agreed_new_client_release": true,
+    "agreed_promo_communications": true,
+    "gender": "Male",
+    "date_of_birth": "1990-05-15",
+    "password": "Secret@1234",
+    "location_permission_granted": true,
+    "latitude": 42.886448,
+    "longitude": -78.878372,
+    "address_line1": "100 Main St",
+    "address_line2": "Apt 2B",
+    "landmark": "Near Central Park",
+    "zip_code": "14220",
+    "city": "Buffalo",
+    "state": "NY",
+    "country": "United States",
+    "country_code": "US",
+    "place_id": "ChIJd8BlQ2BZwokRAFUEcm_qrcA",
+    "formatted_address": "100 Main St, Buffalo, NY 14220, USA",
+    "face_id_enabled": false
+  }'
+
+
+# =============================================================================
+# FIELD REFERENCE
+# =============================================================================
+#
+#  Field                       | Required | Type    | Notes
+#  ----------------------------|----------|---------|------------------------
+#  first_name                  | YES      | string  | max 100 chars
+#  last_name                   | YES      | string  | max 100 chars
+#  email                       | YES      | string  | valid email, unique
+#  phone_number                | YES      | string  | max 30 chars
+#  agreed_terms                | YES      | boolean | must be true (accepted)
+#  password                    | YES      | string  | min 8 chars
+#  agreed_new_client_release   | no       | boolean |
+#  agreed_promo_communications | no       | boolean | maps to SunLync commPref
+#  gender                      | no       | string  | Male | Female | Other
+#  date_of_birth               | no       | date    | YYYY-MM-DD, must be past
+#  location_permission_granted | no       | boolean |
+#  latitude                    | no       | number  | -90 to 90
+#  longitude                   | no       | number  | -180 to 180
+#  face_id_enabled             | no       | boolean |
+#  address_line1               | no       | string  | max 255
+#  address_line2               | no       | string  | max 255
+#  landmark                    | no       | string  | max 255
+#  zip_code                    | no       | string  | max 20
+#  city                        | no       | string  | max 100
+#  state                       | no       | string  | max 100
+#  country                     | no       | string  | max 100
+#  country_code                | no       | string  | max 10, e.g. "US"
+#  place_id                    | no       | string  | Google Places ID
+#  formatted_address           | no       | string  | max 500
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 201)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Registration successful",
+  "data": {
+    "user": {
+      "id": 2,
+      "sun_lync_user_id": "0000000042",
+      "first_name": "John",
+      "last_name": "Doe",
+      "email": "john.doe@example.com",
+      "phone_number": "7165550001",
+      "gender": "Male",
+      "date_of_birth": "1990-05-15",
+      "face_id_enabled": false
+    },
+    "token": "1|abc123...",
+    "token_type": "Bearer"
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 Validation Error (missing required fields) ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "first_name": ["The first name field is required."],
+    "agreed_terms": ["You must accept the terms and conditions to register."],
+    "password": ["Password must be at least 8 characters."]
+  }
+}
+'
+
+# --- 422 Duplicate email ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "email": ["An account with this email already exists."]
+  }
+}
+'
+
+# --- 502 SunLync registration failed ---
+: '
+{
+  "success": false,
+  "message": "Registration could not be completed. Please try again later."
+}
+'

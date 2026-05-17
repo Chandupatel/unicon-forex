@@ -1,0 +1,59 @@
+# =============================================================================
+# ENDPOINT: Get EFT Draw Days
+# =============================================================================
+# Module  : Memberships
+# Version : V1
+# Method  : GET
+# URL     : /api/v1/memberships/eft-draw-days
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/memberships/eftdrawdays
+# =============================================================================
+#
+# Returns the list of permitted monthly EFT draw days (e.g. "01", "05", "10",
+# "15", "20", "25"). The user selects one of these when enrolling in an EFT
+# membership. Pass the chosen draw_day to /api/v1/memberships/insert.
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/memberships/eft-draw-days" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "EFT draw days fetched successfully",
+  "data": {
+    "draw_days": ["01", "05", "10", "15", "20", "25"],
+    "total": 6
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "Unable to retrieve EFT draw days at this time. Please try again later."
+}
+'

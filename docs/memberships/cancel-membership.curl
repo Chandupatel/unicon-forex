@@ -1,0 +1,80 @@
+# =============================================================================
+# ENDPOINT: Cancel Membership
+# =============================================================================
+# Module  : Memberships
+# Version : V1
+# Method  : POST
+# URL     : /api/v1/memberships/cancel
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync POST /slapi/clients/cancelmembership
+# =============================================================================
+#
+# Cancels an active membership for the authenticated user.
+# Obtain membership_id from GET /api/v1/memberships/client.
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Content-Type  : application/json
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X POST "http://localhost/unicon-forex/public/api/v1/memberships/cancel" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "membership_id": "0000000005"
+  }'
+
+
+# =============================================================================
+# FIELD REFERENCE
+# =============================================================================
+#
+#  Field         | Required | Type   | Notes
+#  --------------|----------|--------|-------------------------------------------
+#  membership_id | YES      | string | From GET /api/v1/memberships/client
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Membership cancelled successfully",
+  "data": null
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 Validation error ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "membership_id": ["The membership ID is required."]
+  }
+}
+'
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "Unable to cancel membership at this time. Please try again later."
+}
+'

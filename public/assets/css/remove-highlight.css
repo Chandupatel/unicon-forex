@@ -1,0 +1,117 @@
+/**
+ * Remove Highlight CSS - Removes any borders, outlines, or highlighting
+ */
+
+/* Remove all borders and outlines from nav-user */
+.nav-user,
+.nav-user:hover,
+.nav-user:focus,
+.nav-user:active,
+.nav-user:visited {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background-image: none !important;
+    text-decoration: none !important;
+}
+
+/* Remove any focus states */
+.nav-user:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* Remove any webkit focus rings */
+.nav-user:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Remove any Bootstrap focus states */
+.nav-user.focus,
+.nav-user:focus {
+    outline: 0 !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+/* Remove any dropdown toggle styling */
+.dropdown-toggle:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.dropdown-toggle::after {
+    border: none !important;
+}
+
+/* Remove any link styling */
+a.nav-user,
+a.nav-user:hover,
+a.nav-user:focus,
+a.nav-user:active {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+/* Remove any button styling if it's treated as a button */
+button.nav-user,
+button.nav-user:hover,
+button.nav-user:focus,
+button.nav-user:active {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* Remove any green borders specifically */
+.nav-user {
+    border-color: transparent !important;
+    border-width: 0 !important;
+    border-style: none !important;
+}
+
+/* Remove any webkit appearance */
+.nav-user {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+}
+
+/* Remove any user-agent stylesheet effects */
+.nav-user {
+    all: unset !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 8px !important;
+    border-radius: 6px !important;
+    transition: background-color 0.2s !important;
+    position: relative !important;
+}
+
+.nav-user:hover {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Ensure the dropdown arrow doesn't have borders */
+.nav-user i,
+.nav-user .ri-arrow-down-s-line {
+    border: none !important;
+    outline: none !important;
+}
+
+/* Remove any highlighting from the entire dropdown container */
+.dropdown {
+    border: none !important;
+    outline: none !important;
+}
+
+li.dropdown {
+    border: none !important;
+    outline: none !important;
+}

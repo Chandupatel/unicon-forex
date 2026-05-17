@@ -1,0 +1,64 @@
+# =============================================================================
+# ENDPOINT: Get EFT Deduct Types
+# =============================================================================
+# Module  : Memberships
+# Version : V1
+# Method  : GET
+# URL     : /api/v1/memberships/eft-deduct-types
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/memberships/eftdeducttypes
+# =============================================================================
+#
+# Returns the list of supported EFT deduction types (e.g. VISA, Mastercard,
+# Personal Checking, Business Checking). Display these as payment method
+# options in the membership purchase flow.
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/memberships/eft-deduct-types" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "EFT deduct types fetched successfully",
+  "data": {
+    "deduct_types": [
+      { "id": "1", "name": "VISA",               "code": null },
+      { "id": "2", "name": "Mastercard",          "code": null },
+      { "id": "3", "name": "Personal Checking",   "code": null },
+      { "id": "4", "name": "Business Checking",   "code": null }
+    ],
+    "total": 4
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "Unable to retrieve EFT deduct types at this time. Please try again later."
+}
+'
