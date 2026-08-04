@@ -1,0 +1,179 @@
+# =============================================================================
+# ENDPOINT: Get Transaction History (All Types)
+# =============================================================================
+# Module  : Bookings
+# Version : V1
+# Method  : GET
+# URL     : /api/v1/bookings/get-tran-history
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/clients/transactionhistory?trantypes=T,R,P,M&...
+# =============================================================================
+#
+# Returns the complete transaction history for the authenticated user within
+# the specified date range, covering all transaction types:
+#
+#   T — Tanning Session
+#   R — Retail / Product sale
+#   P — Payment
+#   M — Membership charge
+#
+# To retrieve tanning sessions only use GET /api/v1/bookings/get-my-bookings.
+#
+# clientNumber is resolved automatically from the authenticated user's
+# sun_lync_user_id — it must NOT be passed as a query parameter.
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/bookings/get-tran-history?startdate=2025-01-01&enddate=2026-05-20" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# QUERY PARAMETERS
+# =============================================================================
+#
+#  Parameter | Required | Type   | Format     | Notes
+#  ----------|----------|--------|------------|----------------------------------
+#  startdate | YES      | string | YYYY-MM-DD | Start of the date range (inclusive)
+#  enddate   | YES      | string | YYYY-MM-DD | End of the date range (inclusive)
+#                                               Must be on or after startdate
+
+
+# =============================================================================
+# TRAN TYPE REFERENCE
+# =============================================================================
+#
+#  Code | Meaning
+#  -----|----------------------------
+#  T    | Tanning Session
+#  R    | Retail / Product sale
+#  P    | Payment
+#  M    | Membership charge
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Transaction history fetched successfully",
+  "data": {
+    "transactions": [
+      {
+        "transactionId":  "0000000101",
+        "tranType":       "T",
+        "description":    "Tanning Session Booking",
+        "transactionDate":"2026-04-10",
+        "amount":         0.00,
+        "tax1":           0.0,
+        "storeCode":      "0000000001",
+        "employeeNumber": "0000000001",
+        "membershipId":   "0000000002",
+        "productNumber":  "0000000001"
+      },
+      {
+        "transactionId":  "0000000095",
+        "tranType":       "R",
+        "description":    "SPF 50 Tanning Lotion",
+        "transactionDate":"2026-04-05",
+        "amount":         24.99,
+        "tax1":           1.81,
+        "storeCode":      "0000000001",
+        "employeeNumber": "0000000001",
+        "membershipId":   null,
+        "productNumber":  "0000000033"
+      },
+      {
+        "transactionId":  "0000000090",
+        "tranType":       "P",
+        "description":    "EFT Monthly Payment",
+        "transactionDate":"2026-04-01",
+        "amount":         49.99,
+        "tax1":           0.0,
+        "storeCode":      "0000000001",
+        "employeeNumber": "0000000001",
+        "membershipId":   "0000000002",
+        "productNumber":  null
+      },
+      {
+        "transactionId":  "0000000082",
+        "tranType":       "M",
+        "description":    "Gold Monthly EFT — Renewal",
+        "transactionDate":"2026-03-01",
+        "amount":         49.99,
+        "tax1":           0.0,
+        "storeCode":      "0000000001",
+        "employeeNumber": "0000000001",
+        "membershipId":   "0000000002",
+        "productNumber":  null
+      }
+    ],
+    "total": 4
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 Validation error ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "startdate": ["Missing required field: startdate"],
+    "enddate":   ["Missing required field: enddate"]
+  }
+}
+'
+
+# --- 422 Invalid date format ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "startdate": ["startdate must be in YYYY-MM-DD format."],
+    "enddate":   ["enddate must be on or after startdate."]
+  }
+}
+'
+
+# --- 422 SunLync account not linked ---
+: '
+{
+  "success": false,
+  "message": "Your account is not linked to a SunLync profile. Please contact support."
+}
+'
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "SunLync service unavailable."
+}
+'
+
+# --- 401 No or invalid token ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'

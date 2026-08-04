@@ -1,0 +1,112 @@
+# =============================================================================
+# ENDPOINT: Get Employees
+# =============================================================================
+# Module  : Shop
+# Version : V1 (SunLync V2 API)
+# Method  : GET
+# URL     : /api/v1/shop/get-employees
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/setup/employees/?storecode={storecode}
+# =============================================================================
+#
+# Returns all employees / staff for a specific store.
+# Requires a storecode — obtain it from GET /api/v1/shop/get-stores first.
+#
+# Use case:
+#   - Populate the employee / staff list on the booking screen
+#   - employeeNumber from the response is used in POST /api/v1/bookings/create-booking
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/shop/get-employees?storecode=0000000001" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# QUERY PARAMETERS
+# =============================================================================
+#
+#  Parameter | Required | Type   | Notes
+#  ----------|----------|--------|------------------------------------------
+#  storecode | YES      | string | Store ID — obtain from GET /shop/get-stores
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Employees fetched successfully",
+  "data": {
+    "employees": [
+      {
+        "employeeNumber": "0000000001",
+        "firstName":      "Sarah",
+        "lastName":       "Johnson",
+        "storeCode":      "0000000001",
+        "isActive":       true
+      },
+      {
+        "employeeNumber": "0000000002",
+        "firstName":      "Mike",
+        "lastName":       "Davis",
+        "storeCode":      "0000000001",
+        "isActive":       true
+      }
+    ],
+    "total": 2
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 Missing storecode ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "storecode": ["Missing required param: storecode"]
+  }
+}
+'
+
+# --- 404 Store not found ---
+: '
+{
+  "success": false,
+  "message": "Store not found."
+}
+'
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "SunLync service unavailable."
+}
+'
+
+# --- 401 No or invalid token ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'

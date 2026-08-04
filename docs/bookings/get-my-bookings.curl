@@ -1,0 +1,143 @@
+# =============================================================================
+# ENDPOINT: Get My Bookings (Tanning Session History)
+# =============================================================================
+# Module  : Bookings
+# Version : V1
+# Method  : GET
+# URL     : /api/v1/bookings/get-my-bookings
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/clients/transactionhistory?trantypes=T&...
+# =============================================================================
+#
+# Returns tanning session history only (tranType=T) for the authenticated user
+# within the specified date range.
+#
+# To retrieve all transaction types (tanning + retail + payments + membership)
+# use GET /api/v1/bookings/get-tran-history instead.
+#
+# clientNumber is resolved automatically from the authenticated user's
+# sun_lync_user_id — it must NOT be passed as a query parameter.
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/bookings/get-my-bookings?startdate=2025-01-01&enddate=2026-05-20" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# QUERY PARAMETERS
+# =============================================================================
+#
+#  Parameter | Required | Type   | Format     | Notes
+#  ----------|----------|--------|------------|----------------------------------
+#  startdate | YES      | string | YYYY-MM-DD | Start of the date range (inclusive)
+#  enddate   | YES      | string | YYYY-MM-DD | End of the date range (inclusive)
+#                                               Must be on or after startdate
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Booking history fetched successfully",
+  "data": {
+    "bookings": [
+      {
+        "transactionId":  "0000000101",
+        "tranType":       "T",
+        "description":    "Tanning Session Booking",
+        "transactionDate":"2026-04-10",
+        "amount":         0.00,
+        "pricePerUnit":   0.00,
+        "units":          1,
+        "tax1":           0.0,
+        "membershipId":   "0000000002",
+        "productNumber":  "0000000001",
+        "storeCode":      "0000000001",
+        "employeeNumber": "0000000001"
+      },
+      {
+        "transactionId":  "0000000098",
+        "tranType":       "T",
+        "description":    "Tanning Session Booking",
+        "transactionDate":"2026-03-22",
+        "amount":         0.00,
+        "pricePerUnit":   0.00,
+        "units":          1,
+        "tax1":           0.0,
+        "membershipId":   "0000000002",
+        "productNumber":  "0000000001",
+        "storeCode":      "0000000001",
+        "employeeNumber": "0000000001"
+      }
+    ],
+    "total": 2
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 Validation error ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "startdate": ["Missing required field: startdate"],
+    "enddate":   ["Missing required field: enddate"]
+  }
+}
+'
+
+# --- 422 Invalid date format ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "startdate": ["startdate must be in YYYY-MM-DD format."],
+    "enddate":   ["enddate must be on or after startdate."]
+  }
+}
+'
+
+# --- 422 SunLync account not linked ---
+: '
+{
+  "success": false,
+  "message": "Your account is not linked to a SunLync profile. Please contact support."
+}
+'
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "SunLync service unavailable."
+}
+'
+
+# --- 401 No or invalid token ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'

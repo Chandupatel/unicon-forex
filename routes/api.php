@@ -29,17 +29,16 @@ Route::prefix('v1')
         Route::prefix('auth')
             ->group(base_path('routes/api/v1/auth.php'));
 
-        Route::prefix('skin-types')
-            ->group(base_path('routes/api/v1/skin-types.php'));
-
-        Route::prefix('stores')
-            ->group(base_path('routes/api/v1/stores.php'));
+        Route::prefix('shop')
+            ->group(base_path('routes/api/v1/shop.php'));
 
         Route::prefix('memberships')
             ->group(base_path('routes/api/v1/memberships.php'));
 
+        Route::prefix('bookings')
+            ->group(base_path('routes/api/v1/bookings.php'));
+
         // Future modules:
         // Route::prefix('clients')->group(base_path('routes/api/v1/clients.php'));
-        // Route::prefix('bookings')->group(base_path('routes/api/v1/bookings.php'));
         // Route::prefix('config')->group(base_path('routes/api/v1/config.php'));
     });

@@ -1,0 +1,96 @@
+# =============================================================================
+# ENDPOINT: Get Packages
+# =============================================================================
+# Module  : Shop
+# Version : V1 (SunLync V2 API)
+# Method  : GET
+# URL     : /api/v1/shop/get-packages
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/packages/packagelist
+# =============================================================================
+#
+# Returns all available tanning packages — global list, not store-specific.
+# No storecode required.
+#
+# Packages are session-based bundles (e.g. "10-Visit Pack", "30-Day Unlimited").
+# These are different from EFT/Non-EFT membership plans — use
+# GET /api/v1/memberships/plans/eft or /plans/noneft for membership plans.
+#
+# Use case:
+#   - Display available packages on the shop / store screen
+#   - The packageId from the response is used in inserttransaction lineItems
+#     when the client redeems a package visit
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/shop/get-packages" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Packages fetched successfully",
+  "data": {
+    "packages": [
+      {
+        "packageId":     "0000000010",
+        "packageName":   "10-Visit Tanning Package",
+        "packagePrice":  89.99,
+        "visits":        10,
+        "isActive":      true
+      },
+      {
+        "packageId":     "0000000011",
+        "packageName":   "30-Day Unlimited Tanning",
+        "packagePrice":  49.99,
+        "visits":        null,
+        "isActive":      true
+      },
+      {
+        "packageId":     "0000000012",
+        "packageName":   "5-Visit Starter Pack",
+        "packagePrice":  39.99,
+        "visits":        5,
+        "isActive":      true
+      }
+    ],
+    "total": 3
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "SunLync service unavailable."
+}
+'
+
+# --- 401 No or invalid token ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'

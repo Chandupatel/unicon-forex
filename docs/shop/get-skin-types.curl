@@ -1,0 +1,94 @@
+# =============================================================================
+# ENDPOINT: Get Skin Types
+# =============================================================================
+# Module  : Shop
+# Version : V1 (SunLync V2 API)
+# Method  : GET
+# URL     : /api/v1/shop/get-skin-types
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/setup/skintypes
+# =============================================================================
+#
+# Returns all configured skin types (e.g. Fair, Medium, Dark) — global list,
+# not store-specific. No storecode required.
+#
+# Use case:
+#   - Populate the skin type dropdown on the client registration / profile screen
+#   - The selected typeNumber is stored in the client's SunLync profile
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/shop/get-skin-types" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Skin types fetched successfully",
+  "data": {
+    "skinTypes": [
+      {
+        "typeNumber":    1,
+        "Description":  "Type I - Very Fair, Always Burns"
+      },
+      {
+        "typeNumber":    2,
+        "Description":  "Type II - Fair, Usually Burns"
+      },
+      {
+        "typeNumber":    3,
+        "Description":  "Type III - Medium, Sometimes Burns"
+      },
+      {
+        "typeNumber":    4,
+        "Description":  "Type IV - Olive, Rarely Burns"
+      },
+      {
+        "typeNumber":    5,
+        "Description":  "Type V - Brown, Very Rarely Burns"
+      },
+      {
+        "typeNumber":    6,
+        "Description":  "Type VI - Dark, Never Burns"
+      }
+    ],
+    "total": 6
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "SunLync service unavailable."
+}
+'
+
+# --- 401 No or invalid token ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'

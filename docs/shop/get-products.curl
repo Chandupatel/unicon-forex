@@ -1,0 +1,124 @@
+# =============================================================================
+# ENDPOINT: Get Products
+# =============================================================================
+# Module  : Shop
+# Version : V1 (SunLync V2 API)
+# Method  : GET
+# URL     : /api/v1/shop/get-products
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/setup/getproducts/?storecode={storecode}
+# =============================================================================
+#
+# Returns all retail products available at a specific store — includes lotions,
+# accessories, tanning beds, and other items.
+# Requires a storecode — obtain it from GET /api/v1/shop/get-stores first.
+#
+# Use case:
+#   - Display the product catalogue on the shop screen
+#   - productNumber from the response is used in POST /api/v1/bookings/create-booking
+#     and in inserttransaction lineItems for retail purchases
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/shop/get-products?storecode=0000000001" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# QUERY PARAMETERS
+# =============================================================================
+#
+#  Parameter | Required | Type   | Notes
+#  ----------|----------|--------|------------------------------------------
+#  storecode | YES      | string | Store ID — obtain from GET /shop/get-stores
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Products fetched successfully",
+  "data": {
+    "products": [
+      {
+        "productNumber": "0000000001",
+        "productName":   "Tanning Bed — Level 1",
+        "productPrice":  0.00,
+        "productType":   "Tanning",
+        "isActive":      true,
+        "storeCode":     "0000000001"
+      },
+      {
+        "productNumber": "0000000015",
+        "productName":   "SPF 50 Tanning Lotion",
+        "productPrice":  24.99,
+        "productType":   "Retail",
+        "isActive":      true,
+        "storeCode":     "0000000001"
+      },
+      {
+        "productNumber": "0000000022",
+        "productName":   "Tanning Goggles",
+        "productPrice":  6.99,
+        "productType":   "Retail",
+        "isActive":      true,
+        "storeCode":     "0000000001"
+      }
+    ],
+    "total": 3
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 Missing storecode ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "storecode": ["Missing required param: storecode"]
+  }
+}
+'
+
+# --- 404 Store not found ---
+: '
+{
+  "success": false,
+  "message": "Store not found."
+}
+'
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "SunLync service unavailable."
+}
+'
+
+# --- 401 No or invalid token ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'

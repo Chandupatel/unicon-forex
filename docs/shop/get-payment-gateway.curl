@@ -1,0 +1,146 @@
+# =============================================================================
+# ENDPOINT: Get Payment Gateway Credentials
+# =============================================================================
+# Module  : Shop
+# Version : V1 (SunLync V2 API)
+# Method  : GET
+# URL     : /api/v1/shop/get-payment-gateway
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/setup/getslimcdcredentials/?storecode={storecode}&type={type}
+# =============================================================================
+#
+# Returns SlimCD payment gateway credentials for a specific store and terminal
+# type. Credentials are store-specific and terminal-type-specific.
+#
+# ⚠️  SECURITY: Never forward raw credentials to the frontend / client app.
+#    Use these server-side only to initialize the SlimCD payment gateway.
+#
+# Use case:
+#   - Initialize SlimCD payment processing on the checkout screen
+#   - Use type=Web for customer app (online) payments
+#   - Use type=POS for in-store point-of-sale terminal payments
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMANDS
+# -----------------------------------------------------------------------------
+
+# Web (online / app) credentials:
+curl -X GET "http://localhost/unicon-forex/public/api/v1/shop/get-payment-gateway?storecode=0000000001&type=Web" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+# POS (in-store terminal) credentials:
+curl -X GET "http://localhost/unicon-forex/public/api/v1/shop/get-payment-gateway?storecode=0000000001&type=POS" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# QUERY PARAMETERS
+# =============================================================================
+#
+#  Parameter | Required | Type   | Allowed Values | Notes
+#  ----------|----------|--------|----------------|-----------------------------
+#  storecode | YES      | string | —              | From GET /shop/get-stores
+#  type      | YES      | string | POS, Web       | POS = in-store, Web = online
+
+
+# =============================================================================
+# TYPE REFERENCE
+# =============================================================================
+#
+#  Value | Terminal
+#  ------|-----------------------------
+#  POS   | In-store point-of-sale terminal
+#  Web   | Online / customer app payment
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Payment gateway credentials fetched successfully",
+  "data": {
+    "credentials": {
+      "merchantId":  "SLMCD-STORE001-WEB",
+      "username":    "store001_web",
+      "password":    "••••••••",
+      "endpoint":    "https://trans.slimcd.com/soft/json/json.asp",
+      "storeCode":   "0000000001",
+      "terminalType":"Web"
+    }
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 Missing storecode ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "storecode": ["Missing required param: storecode"]
+  }
+}
+'
+
+# --- 422 Missing type ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "type": ["Missing required param: type"]
+  }
+}
+'
+
+# --- 422 Invalid type value ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "type": ["type must be POS or Web"]
+  }
+}
+'
+
+# --- 404 Store not found ---
+: '
+{
+  "success": false,
+  "message": "Store not found."
+}
+'
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "SunLync service unavailable."
+}
+'
+
+# --- 401 No or invalid token ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'

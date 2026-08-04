@@ -1,0 +1,140 @@
+# =============================================================================
+# ENDPOINT: Create Booking
+# =============================================================================
+# Module  : Bookings
+# Version : V1
+# Method  : POST
+# URL     : /api/v1/bookings/create-booking
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET  /slapi/clients/clientmemberships  (Step 1 — check)
+#           SunLync POST /slapi/clients/inserttransaction  (Step 2 — book)
+# =============================================================================
+#
+# Creates a tanning session booking for the authenticated user.
+#
+# Two-step internal flow:
+#   Step 1 — GET clientmemberships → verify the user has an active membership
+#            → extract membershipId for the transaction.
+#            If no active membership → reject with 400.
+#   Step 2 — POST inserttransaction → create the tanning session (tranType=T).
+#
+# clientNumber is resolved automatically from the authenticated user's
+# sun_lync_user_id — it must NOT be passed in the request body.
+#
+# Recommended pre-flight:
+#   1. GET /api/v1/stores           → choose storecode
+#   2. GET /api/v1/bookings/get-membership-status → confirm active membership
+#   3. POST /api/v1/bookings/create-booking
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Content-Type  : application/json
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X POST "http://localhost/unicon-forex/public/api/v1/bookings/create-booking" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "storecode":      "0000000001",
+    "employeeNumber": "0000000001",
+    "productNumber":  "0000000001",
+    "pricePerUnit":   0.00,
+    "tax1":           0.0
+  }'
+
+
+# =============================================================================
+# FIELD REFERENCE
+# =============================================================================
+#
+#  Field          | Required | Type   | Notes
+#  ---------------|----------|--------|------------------------------------------
+#  storecode      | YES      | string | Store where booking is made
+#  employeeNumber | YES      | string | Employee / tanning bed ID
+#  productNumber  | YES      | string | Tanning product / bed ID
+#  pricePerUnit   | YES      | number | Session price — 0.00 if membership covers
+#  tax1           | YES      | number | Tax amount — 0.0 if none applies
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 201)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Booking created successfully",
+  "data": {
+    "membershipId": "0000000002",
+    "storecode":    "0000000001"
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 Validation error ---
+: '
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "storecode":      ["Missing required field: storecode"],
+    "employeeNumber": ["Missing required field: employeeNumber"],
+    "productNumber":  ["Missing required field: productNumber"],
+    "pricePerUnit":   ["Missing required field: pricePerUnit"],
+    "tax1":           ["Missing required field: tax1"]
+  }
+}
+'
+
+# --- 422 SunLync account not linked ---
+: '
+{
+  "success": false,
+  "message": "Your account is not linked to a SunLync profile. Please contact support."
+}
+'
+
+# --- 400 No active membership ---
+: '
+{
+  "success": false,
+  "message": "No active membership. Booking rejected."
+}
+'
+
+# --- 500 SunLync returned an error ---
+: '
+{
+  "success": false,
+  "message": "Client not found or transaction could not be processed."
+}
+'
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "SunLync service unavailable."
+}
+'
+
+# --- 401 No or invalid token ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'

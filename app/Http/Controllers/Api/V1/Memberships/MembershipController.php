@@ -60,6 +60,15 @@ class MembershipController extends Controller
         $response = $this->membershipService->getClientMemberships($sunLyncId);
 
         if ($response->failed()) {
+            // SunLync returns 404 with "No Client memberships found" when the
+            // client has no membership records — return empty list, not 502.
+            if ($response->statusCode === 404) {
+                return $this->successResponse([
+                    'memberships' => [],
+                    'total'       => 0,
+                ], 'Memberships fetched successfully');
+            }
+
             Log::error('SunLync getClientMemberships failed', [
                 'user_id'   => $request->user()->id,
                 'sun_lync'  => $sunLyncId,

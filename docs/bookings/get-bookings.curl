@@ -1,0 +1,96 @@
+# =============================================================================
+# ENDPOINT: Get Bookings
+# =============================================================================
+# Module  : Bookings
+# Version : V1
+# Method  : GET
+# URL     : /api/v1/bookings/get-bookings
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/clients/clientpackages?clientnumber={id}
+# =============================================================================
+#
+# Returns the available packages (sessions / visits) for the authenticated user.
+# A "package" is a pre-purchased bundle of tanning sessions or visits that can
+# be redeemed against future bookings.
+#
+# clientNumber is resolved automatically from the authenticated user's
+# sun_lync_user_id — no query parameter is required from the caller.
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/bookings/get-bookings" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Packages fetched successfully",
+  "data": {
+    "packages": [
+      {
+        "packageId":          "0000000010",
+        "packageName":        "10-Visit Tanning Package",
+        "visitsRemaining":    7,
+        "visitsTotal":        10,
+        "expiryDate":         "2026-12-31",
+        "storeCode":          "0000000001",
+        "isActive":           true
+      },
+      {
+        "packageId":          "0000000011",
+        "packageName":        "Unlimited Monthly Tanning",
+        "visitsRemaining":    null,
+        "visitsTotal":        null,
+        "expiryDate":         "2026-06-30",
+        "storeCode":          "0000000001",
+        "isActive":           true
+      }
+    ],
+    "total": 2
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 422 SunLync account not linked ---
+: '
+{
+  "success": false,
+  "message": "Your account is not linked to a SunLync profile. Please contact support."
+}
+'
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "SunLync service unavailable."
+}
+'
+
+# --- 401 No or invalid token ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'

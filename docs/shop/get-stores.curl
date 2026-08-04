@@ -1,0 +1,109 @@
+# =============================================================================
+# ENDPOINT: Get Store List
+# =============================================================================
+# Module  : Shop
+# Version : V1 (SunLync V2 API)
+# Method  : GET
+# URL     : /api/v1/shop/get-stores
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/stores/storelist
+# =============================================================================
+#
+# Returns all store locations. No filter available — full list is returned.
+# Call this first; the storecode from each store is required by the four
+# store-scoped endpoints:
+#   GET /api/v1/shop/get-employees
+#   GET /api/v1/shop/get-products
+#   GET /api/v1/shop/get-payment-types
+#   GET /api/v1/shop/get-payment-gateway
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/shop/get-stores" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Stores fetched successfully",
+  "data": {
+    "stores": [
+      {
+        "storeCode":      "0000000001",
+        "salonName":      "Sona Dayton",
+        "storeLocation":  "Dayton",
+        "address1":       "123 Main St",
+        "address2":       null,
+        "city":           "Dayton",
+        "state":          "OH",
+        "zip":            "45401",
+        "phone":          "9375550001",
+        "email":          "dayton@latan.com",
+        "manager":        "Jane Smith",
+        "startTime":      "7:00:00 AM",
+        "endTime":        "11:59:00 PM",
+        "productTaxRate": 7.25,
+        "serviceTaxRate": 7.25,
+        "tanTaxRate":     10.0,
+        "tax1Name":       "Tax"
+      },
+      {
+        "storeCode":      "0000000004",
+        "salonName":      "Sona Centerville",
+        "storeLocation":  "Dayton Centerville",
+        "address1":       "485 Miamisburg-Centervill",
+        "address2":       null,
+        "city":           "Centerville",
+        "state":          "OH",
+        "zip":            "45459",
+        "phone":          "9374382221",
+        "email":          "centerville@latan.com",
+        "manager":        null,
+        "startTime":      "7:00:00 AM",
+        "endTime":        "11:59:00 PM",
+        "productTaxRate": 7.25,
+        "serviceTaxRate": 7.25,
+        "tanTaxRate":     10.0,
+        "tax1Name":       "Tax"
+      }
+    ],
+    "total": 2
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "SunLync service unavailable."
+}
+'
+
+# --- 401 No or invalid token ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'

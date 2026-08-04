@@ -1,0 +1,91 @@
+# =============================================================================
+# ENDPOINT: Get Profile Questions
+# =============================================================================
+# Module  : Shop
+# Version : V1 (SunLync V2 API)
+# Method  : GET
+# URL     : /api/v1/shop/get-profile-questions
+# Auth    : Bearer token required (auth:sanctum)
+# Source  : SunLync GET /slapi/setup/profilequestions
+# =============================================================================
+#
+# Returns the health and skin profile questionnaire — global list, not
+# store-specific. No storecode required.
+#
+# Use case:
+#   - Render the health profile form during client onboarding
+#   - Each question has an id — use the same id when submitting answers via
+#     POST /slapi/clients/insertprofileanswers
+
+
+# -----------------------------------------------------------------------------
+# HEADERS
+# -----------------------------------------------------------------------------
+#   Authorization : Bearer {token}
+#   Accept        : application/json
+
+
+# -----------------------------------------------------------------------------
+# CURL COMMAND
+# -----------------------------------------------------------------------------
+
+curl -X GET "http://localhost/unicon-forex/public/api/v1/shop/get-profile-questions" \
+  -H "Authorization: Bearer YOUR_BEARER_TOKEN" \
+  -H "Accept: application/json"
+
+
+# =============================================================================
+# SAMPLE SUCCESS RESPONSE  (HTTP 200)
+# =============================================================================
+
+: '
+{
+  "success": true,
+  "message": "Profile questions fetched successfully",
+  "data": {
+    "questions": [
+      {
+        "id":       1,
+        "question": "Do you have a history of skin cancer?",
+        "type":     "YesNo"
+      },
+      {
+        "id":       2,
+        "question": "Are you currently taking any photosensitizing medications?",
+        "type":     "YesNo"
+      },
+      {
+        "id":       3,
+        "question": "Have you had any recent surgeries or open wounds?",
+        "type":     "YesNo"
+      },
+      {
+        "id":       4,
+        "question": "Do you have any conditions that make you sensitive to UV light?",
+        "type":     "YesNo"
+      }
+    ],
+    "total": 4
+  }
+}
+'
+
+
+# =============================================================================
+# SAMPLE ERROR RESPONSES
+# =============================================================================
+
+# --- 502 SunLync service unavailable ---
+: '
+{
+  "success": false,
+  "message": "SunLync service unavailable."
+}
+'
+
+# --- 401 No or invalid token ---
+: '
+{
+  "message": "Unauthenticated."
+}
+'
